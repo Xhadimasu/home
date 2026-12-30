@@ -1,642 +1,515 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-<title>HOME Precision | hadi m 67</title>
+<title>CryptoPoint Ultimate | hadi m 67</title>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-:root{
- --bg:#07111f;
- --panel:#101d2d;
- --panel2:#142438;
- --line:#26384d;
- --txt:#e8f0fa;
- --muted:#8fa4bc;
- --green:#16c784;
- --red:#ea555d;
- --yellow:#f3b94f;
- --blue:#58a6ff
-}
+:root{--bg:#07111f;--panel:#101d30;--panel2:#14243a;--line:#263951;--text:#eaf2ff;--muted:#91a5bd;--green:#00d69a;--red:#ff5573;--yellow:#ffc857;--blue:#48a8ff}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:radial-gradient(circle at 80% -10%,#183454 0,transparent 34%),var(--bg);
- color:var(--txt);
- font-family:Tahoma,Arial,sans-serif;
- font-size:14px
-}
-.wrap{max-width:1100px;margin:auto;padding:16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.brand{font-size:20px;font-weight:800}
-.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:5px}
-.pill{border:1px solid var(--line);border-radius:20px;padding:7px 11px;color:var(--muted);font-size:11px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:18px 14px;background:#0b1728;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold;color:#fff}.logo span{color:var(--green)}
+.creator{font-size:11px;color:var(--muted);margin-top:5px}
+.status{font-size:12px;color:var(--yellow)}
+nav{display:flex;gap:8px;max-width:1200px;margin:14px auto 0;overflow:auto}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:#123d4a;border-color:#087e70;color:#8effd8}
+main{max-width:1200px;margin:18px auto;padding:0 12px}
+.page{display:none}.page.active{display:block}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.card{background:linear-gradient(145deg,var(--panel),#0c1928);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
-.metric span{color:var(--muted);font-size:11px}
-.metric strong{display:block;font-size:20px;margin-top:8px;direction:ltr;text-align:right;overflow-wrap:anywhere}
-.up{color:var(--green)!important}
-.down{color:var(--red)!important}
-.muted{color:var(--muted)}
-.section{margin-top:12px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.head h2{font-size:15px;margin:0}
-.controls{display:flex;flex-wrap:wrap;gap:8px}
-button,select,input{background:#0b1725;border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit}
-button{cursor:pointer}
-button.primary{background:#145b47;border-color:#19785c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px;min-width:0}
+.stat{font-size:12px;color:var(--muted)}.value{font-size:21px;font-weight:bold;margin-top:8px}
+h2{font-size:18px;margin:5px 0 14px}h3{font-size:15px;margin:0 0 12px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+input,select{width:100%;padding:12px;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:9px;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
 button:disabled{opacity:.5;cursor:not-allowed}
-select{min-width:100px}
-.status{font-size:12px;color:var(--muted);line-height:1.8}
-.signal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.signalbox{border-radius:13px;padding:14px;background:#10251f;border:1px solid #1d654b}
-.signalbox.short{background:#2a171d;border-color:#73323b}
-.signalbox h3{margin:0 0 8px;font-size:14px}
-.signalbox strong{font-size:22px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}
+th,td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:normal}
+.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}
+.coin{font-weight:bold;color:#fff}
+.signal{font-weight:bold;padding:6px 9px;border-radius:7px;display:inline-block}
+.long{color:var(--green);background:#063a31}.short{color:var(--red);background:#451c2b}.wait{color:var(--yellow);background:#443719}
+.bigsignal{font-size:22px;margin:12px 0}
 .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.level{background:var(--panel2);border:1px solid var(--line);padding:11px;border-radius:10px}
-.level small{display:block;color:var(--muted);font-size:10px}
-.level b{display:block;margin-top:7px;direction:ltr;text-align:right;font-size:15px}
-.chartbox{height:330px;width:100%}
-.two{display:grid;grid-template-columns:1.3fr .7fr;gap:10px}
-.table{width:100%;border-collapse:collapse;font-size:12px}
-.table td,.table th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
-.table th{color:var(--muted);font-weight:400}
-.bar{height:7px;background:#26384d;border-radius:8px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--blue)}
-.warn{color:var(--yellow);font-size:11px;line-height:1.9}
-.inputrow{display:flex;gap:7px;flex-wrap:wrap}
-.inputrow input{flex:1;min-width:220px;direction:ltr;text-align:left}
-.foot{text-align:center;color:var(--muted);font-size:10px;padding:20px 5px}
-@media(max-width:700px){
- .wrap{padding:10px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .two{grid-template-columns:1fr}
- .levels{grid-template-columns:repeat(2,1fr)}
- .chartbox{height:280px}
- .brand{font-size:17px}
- .signal{grid-template-columns:1fr 1fr}
- .metric strong{font-size:17px}
-}
+.level{background:#0a1728;border:1px solid var(--line);padding:10px;border-radius:9px;min-width:0}
+.level small{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
+.level b{font-size:13px;overflow-wrap:anywhere}
+#chart{height:350px;width:100%}
+.log{font-size:12px;color:var(--muted);line-height:2;overflow-wrap:anywhere}
+.badge{font-size:11px;padding:5px 8px;border-radius:20px;background:#1a2c43;color:var(--muted)}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+.note{font-size:11px;color:var(--muted);line-height:1.9}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:repeat(2,1fr)}#chart{height:280px}.value{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header class="top">
- <div class="brand">HOME PRECISION
-  <small>موتور تحلیل اختصاصی HOMEUSDT · hadi m 67</small>
+<header>
+ <div class="head">
+  <div>
+   <div class="logo">CryptoPoint <span>Ultimate</span></div>
+   <div class="creator">Created by hadi m 67</div>
+  </div>
+  <div class="status" id="connection">در حال بررسی اتصال...</div>
  </div>
- <div class="pill" id="conn">در انتظار اتصال</div>
+ <nav>
+  <button class="active" data-page="radar">رادار بازار</button>
+  <button data-page="analysis">تحلیل اختصاصی ارز</button>
+  <button data-page="settings">اتصال و وضعیت</button>
+ </nav>
 </header>
 
-<section class="grid">
- <div class="card metric"><span>قیمت HOMEUSDT</span><strong id="price">—</strong></div>
- <div class="card metric"><span>تغییر ۲۴ ساعته</span><strong id="change">—</strong></div>
- <div class="card metric"><span>حجم ۲۴ ساعته (USDT)</span><strong id="volume">—</strong></div>
- <div class="card metric"><span>قدرت روند</span><strong id="trend">—</strong></div>
-</section>
-
-<section class="card section">
- <div class="head">
-  <h2>تنظیمات تحلیل</h2>
-  <div class="controls">
-   <select id="tf">
-    <option value="5m">۵ دقیقه</option>
-    <option value="15m" selected>۱۵ دقیقه</option>
-    <option value="1h">۱ ساعت</option>
-    <option value="4h">۴ ساعت</option>
-    <option value="1d">روزانه</option>
+<main>
+<section class="page active" id="radar">
+ <h2>رادار فرصت‌های بازار</h2>
+ <div class="grid">
+  <div class="card"><div class="stat">تعداد ارزهای دریافت‌شده</div><div class="value" id="totalCoins">۰</div></div>
+  <div class="card"><div class="stat">ارزهای صعودی</div><div class="value green" id="upCoins">۰</div></div>
+  <div class="card"><div class="stat">ارزهای نزولی</div><div class="value red" id="downCoins">۰</div></div>
+  <div class="card"><div class="stat">آخرین به‌روزرسانی</div><div class="value" id="lastUpdate" style="font-size:14px">--</div></div>
+ </div>
+ <div class="card">
+  <div class="row">
+   <input id="radarSearch" placeholder="جستجوی نام یا نماد ارز؛ مثلا HOME یا بیت‌کوین">
+   <select id="radarSort">
+    <option value="volume">بیشترین حجم</option>
+    <option value="change">بیشترین رشد</option>
+    <option value="fall">بیشترین افت</option>
    </select>
-   <button class="primary" id="refresh">به‌روزرسانی تحلیل</button>
+   <button class="btn primary" id="refreshRadar">به‌روزرسانی</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <select id="marketFilter">
+    <option value="all">همه بازارها</option>
+    <option value="up">فقط صعودی</option>
+    <option value="down">فقط نزولی</option>
+   </select>
+   <span class="badge" id="radarSource">منبع: --</span>
   </div>
  </div>
- <div class="inputrow">
-  <input id="worker" placeholder="آدرس Worker">
-  <button id="saveWorker">ذخیره آدرس</button>
+ <div class="card tablewrap">
+  <table>
+   <thead><tr><th>ارز</th><th>قیمت</th><th>تغییر ۲۴ ساعت</th><th>حجم ۲۴ ساعت</th><th>تحلیل</th></tr></thead>
+   <tbody id="radarRows"><tr><td colspan="5" class="empty">در انتظار دریافت اطلاعات بازار...</td></tr></tbody>
+  </table>
  </div>
- <div class="status" id="updated">داده‌ها از بازار قراردادهای آتی عمومی دریافت می‌شوند.</div>
+ <div class="note">رادار، ارزهای قابل دریافت از API صرافی‌های متصل را نمایش می‌دهد؛ این فهرست لزوماً تمام ارزهای جهان نیست.</div>
 </section>
 
-<section class="card section">
- <div class="head"><h2>نمودار کندلی HOME</h2><span class="muted" id="chartLabel">۱۵ دقیقه</span></div>
- <div id="chart" class="chartbox"></div>
-</section>
-
-<section class="card section">
- <div class="head"><h2>سیگنال فعلی</h2><span class="pill" id="signalTime">در حال محاسبه</span></div>
- <div class="signal">
-  <div class="signalbox" id="longBox">
-   <h3>لانگ (خرید اهرمی)</h3>
-   <strong id="longState">—</strong>
-   <div class="status" id="longWhy">منتظر داده بازار</div>
-  </div>
-  <div class="signalbox short" id="shortBox">
-   <h3>شورت (فروش اهرمی)</h3>
-   <strong id="shortState">—</strong>
-   <div class="status" id="shortWhy">منتظر داده بازار</div>
-  </div>
- </div>
- <div class="status" style="margin-top:10px">
-  سیگنال فقط وقتی فعال می‌شود که امتیاز شرایط تکنیکال از آستانه عبور کند؛ در غیر این صورت وضعیت «عدم ورود» نمایش داده می‌شود.
- </div>
-</section>
-
-<section class="card section">
- <div class="head"><h2>سطوح پیشنهادی معامله</h2><span class="pill">بر اساس سیگنال منتخب</span></div>
- <div class="levels">
-  <div class="level"><small>ورود پیشنهادی</small><b id="entry">—</b></div>
-  <div class="level"><small>حد ضرر</small><b id="sl" class="down">—</b></div>
-  <div class="level"><small>حد سود ۱</small><b id="tp1" class="up">—</b></div>
-  <div class="level"><small>حد سود ۲</small><b id="tp2" class="up">—</b></div>
-  <div class="level"><small>حد سود ۳</small><b id="tp3" class="up">—</b></div>
- </div>
- <div class="status" id="riskText" style="margin-top:10px">
-  تا زمان تشکیل سیگنال معتبر، سطح ورود و خروج نمایش داده نمی‌شود.
- </div>
-</section><section class="two section">
+<section class="page" id="analysis">
+ <h2>موتور تحلیل و سیگنال</h2>
  <div class="card">
-  <div class="head"><h2>شاخص‌های تکنیکال</h2></div>
-  <table class="table"><tbody>
-   <tr><td>RSI (۱۴)</td><td id="rsi">—</td></tr>
-   <tr><td>EMA ۹ / ۲۱</td><td id="ema">—</td></tr>
-   <tr><td>MACD</td><td id="macd">—</td></tr>
-   <tr><td>حجم نسبت به میانگین</td><td id="volratio">—</td></tr>
-   <tr><td>ATR (۱۴)</td><td id="atr">—</td></tr>
-  </tbody></table>
+  <div class="row">
+   <div><label>نماد ارز</label><input id="symbol" value="HOMEUSDT" placeholder="مثلا BTCUSDT یا HOMEUSDT"></div>
+   <div><label>بازار</label><select id="exchange"><option value="binance">Binance Futures</option><option value="bybit">Bybit Linear</option><option value="okx">OKX Swap</option></select></div>
+   <div><label>تایم‌فریم</label><select id="timeframe"><option value="5m">۵ دقیقه</option><option value="15m" selected>۱۵ دقیقه</option><option value="1h">۱ ساعت</option><option value="4h">۴ ساعت</option><option value="1d">روزانه</option></select></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn primary" id="analyze">شروع تحلیل</button>
+   <button class="btn" id="quickHome">تحلیل HOME</button>
+  </div>
  </div>
  <div class="card">
-  <div class="head"><h2>امتیاز جهت بازار</h2></div>
-  <div class="status">لانگ</div>
-  <strong id="longScore">۰/۱۰۰</strong>
-  <div class="bar"><i id="longBar" style="width:0%"></i></div>
-  <div class="status" style="margin-top:15px">شورت</div>
-  <strong id="shortScore">۰/۱۰۰</strong>
-  <div class="bar"><i id="shortBar" style="width:0%;background:var(--red)"></i></div>
-  <p class="warn">امتیاز بالا تضمین سود نیست. در بازار کم‌حجم یا پرنوسان از ورود خودداری کنید.</p>
+  <div class="row" style="justify-content:space-between">
+   <h3 id="analysisTitle">نتیجه تحلیل</h3><span class="badge" id="analysisExchange">--</span>
+  </div>
+  <div id="signalBox" class="empty">برای شروع، نماد ارز را وارد و تحلیل را اجرا کن.</div>
+  <div class="levels" id="priceLevels"></div>
+  <div class="grid" style="margin-top:12px">
+   <div class="level"><small>RSI</small><b id="rsi">--</b></div>
+   <div class="level"><small>EMA 20</small><b id="ema20">--</b></div>
+   <div class="level"><small>EMA 50</small><b id="ema50">--</b></div>
+   <div class="level"><small>نسبت حجم</small><b id="volumeRatio">--</b></div>
+  </div>
+  <p class="note" id="analysisReason">هنوز تحلیلی انجام نشده است.</p>
+ </div>
+ <div class="card">
+  <h3>نمودار کندلی</h3>
+  <div id="chart"></div>
+ </div>
+ <div class="card">
+  <h3>دفتر سفارش‌ها (Order Book)</h3>
+  <div class="grid">
+   <div><div class="green">خریدها (Bids)</div><div id="bids" class="log">--</div></div>
+   <div><div class="red">فروش‌ها (Asks)</div><div id="asks" class="log">--</div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>گزارش موتور تحلیل</h3>
+  <div class="log" id="logs">آماده دریافت اطلاعات بازار.</div>
  </div>
 </section>
 
-<section class="card section">
- <div class="head"><h2>سوابق آخرین بررسی‌ها</h2><button id="clearLog">پاک‌کردن</button></div>
- <div id="logs" class="status">هنوز بررسی‌ای ثبت نشده است.</div>
+<section class="page" id="settings">
+ <h2>وضعیت اتصال</h2>
+ <div class="card">
+  <h3>Cloudflare Worker</h3>
+  <label>آدرس Worker</label>
+  <input id="workerUrl" value="https://ancient-dream-8d1b.malos-play.workers.dev">
+  <div class="row" style="margin-top:12px">
+   <button class="btn primary" id="saveWorker">ذخیره آدرس</button>
+   <button class="btn" id="testWorker">تست اتصال</button>
+  </div>
+  <p class="note">این آدرس به‌صورت پیش‌فرض داخل سایت تنظیم شده است.</p>
+  <div class="log" id="workerStatus">وضعیت هنوز بررسی نشده است.</div>
+ </div>
+ <div class="card">
+  <h3>منابع داده</h3>
+  <div class="log" id="sourceStatus">Binance Futures: بررسی نشده<br>Bybit: بررسی نشده<br>OKX: بررسی نشده</div>
+ </div>
+ <div class="card">
+  <h3>محدودیت‌های تحلیل</h3>
+  <p class="note">سیگنال تکنیکال به‌تنهایی تضمین‌کننده نتیجه معامله نیست. داده دفتر سفارش فقط سفارش‌های قابل مشاهده بازار را نشان می‌دهد و تعداد خریداران یا فروشندگان منحصربه‌فرد را مشخص نمی‌کند. اطلاعات بنیادی، بدهی، سود شرکت و آزادسازی توکن فقط در صورت وجود منبع معتبر قابل بررسی است و در این نسخه به‌صورت خودکار تأیید نمی‌شود.</p>
+ </div>
 </section>
-
-<div class="foot">
- HOME Precision · تحلیل تکنیکال خودکار، نه توصیه مالی · همیشه حد ضرر و اندازه موقعیت را مدیریت کنید.
-</div>
-</div>
+</main>
+<footer>CryptoPoint Ultimate — hadi m 67</footer>
 
 <script>
+'use strict';
+
+const DEFAULT_WORKER='https://ancient-dream-8d1b.malos-play.workers.dev';
+let workerUrl=localStorage.getItem('cpu_worker')||DEFAULT_WORKER;
+let markets=[];
+let chart=null;
+let candleSeries=null;
+let lastCandles=[];
+
 const $=id=>document.getElementById(id);
+const fmt=(n,d=6)=>Number.isFinite(Number(n))?Number(n).toLocaleString('en-US',{maximumFractionDigits:d}):'--';
 
-let chart,candleSeries,candles=[];
-
-let workerUrl=
- localStorage.getItem('home_worker')||
- 'https://home.malos-play.workers.dev';
-
-const fmt=(n,d=6)=>
- Number.isFinite(n)?
- n.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
-
-const pct=n=>(n>=0?'+':'')+n.toFixed(2)+'%';
-
-function setConn(s,ok=false){
- $('conn').textContent=s;
- $('conn').style.color=ok?'#16c784':'#f3b94f';
+function log(message){
+ const box=$('logs');
+ const time=new Date().toLocaleTimeString('fa-IR');
+ box.innerHTML=`${time} — ${message}<br>`+box.innerHTML;
 }
+function setConnection(text,color){
+ $('connection').textContent=text;
+ $('connection').style.color=color||'var(--yellow)';
+}
+function cleanSymbol(s){
+ return String(s||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+function proxyUrl(url){
+ return workerUrl.replace(/\/+$/,'')+'/proxy?url='+encodeURIComponent(url);
+}
+async function request(url,timeout=16000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const response=await fetch(proxyUrl(url),{method:'GET',signal:controller.signal,headers:{'Accept':'application/json'}});
+  const body=await response.text();
+  let data;
+  try{data=JSON.parse(body)}catch{throw new Error('پاسخ غیر JSON از سرور: '+body.slice(0,100))}
+  if(!response.ok)throw new Error(data.error||data.msg||('HTTP '+response.status));
+  return data;
+ }finally{clearTimeout(timer)}
+}
+async function testWorker(){
+ $('workerStatus').textContent='در حال تست Worker...';
+ try{
+  const response=await fetch(workerUrl.replace(/\/+$/,'')+'/health',{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw new Error('پاسخ سلامت نامعتبر است');
+  $('workerStatus').textContent='اتصال Worker برقرار است: '+(data.service||'فعال');
+  setConnection('Worker فعال است','var(--green)');
+  return true;
+ }catch(e){
+  $('workerStatus').textContent='خطای Worker: '+e.message;
+  setConnection('خطا در اتصال Worker','var(--red)');
+  return false;
+ }
+}
+$('saveWorker').onclick=()=>{
+ const value=$('workerUrl').value.trim().replace(/\/+$/,'');
+ if(!value.startsWith('https://')){alert('آدرس باید با https شروع شود');return}
+ workerUrl=value;
+ localStorage.setItem('cpu_worker',workerUrl);
+ $('workerStatus').textContent='آدرس Worker ذخیره شد.';
+ testWorker();
+};
+$('testWorker').onclick=testWorker;
+$('workerUrl').value=workerUrl;
 
-function initChart(){
- if(!window.LightweightCharts){
-  $('chart').textContent=
-   'کتابخانه نمودار بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';
+/* Navigation */
+document.querySelectorAll('nav button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  button.classList.add('active');
+  $(''+button.dataset.page).classList.add('active');
+  if(button.dataset.page==='analysis')setTimeout(initChart,100);
+ });
+});
+
+/* Market data */
+async function getBinanceTickers(){
+ const data=await request('https://fapi.binance.com/fapi/v1/ticker/24hr');
+ return data.filter(x=>x.symbol&&x.symbol.endsWith('USDT')).map(x=>({
+  symbol:x.symbol,price:Number(x.lastPrice),change:Number(x.priceChangePercent),
+  volume:Number(x.quoteVolume),source:'Binance Futures'
+ }));
+}
+async function getBybitTickers(){
+ const data=await request('https://api.bybit.com/v5/market/tickers?category=linear');
+ if(data.retCode!==0)throw new Error(data.retMsg||'Bybit error');
+ return (data.result.list||[]).filter(x=>x.symbol.endsWith('USDT')).map(x=>({
+  symbol:x.symbol,price:Number(x.lastPrice),change:Number(x.price24hPcnt)*100,
+  volume:Number(x.turnover24h),source:'Bybit'
+ }));
+}
+async function getOKXTickers(){
+ const data=await request('https://www.okx.com/api/v5/market/tickers?instType=SWAP');
+ if(data.code!=='0')throw new Error(data.msg||'OKX error');
+ return (data.data||[]).filter(x=>x.instId.endsWith('-USDT-SWAP')).map(x=>({
+  symbol:x.instId.replace(/-SWAP$/,'').replaceAll('-',''),
+  price:Number(x.last),change:(Number(x.last)-Number(x.open24h))/Number(x.open24h)*100,
+  volume:Number(x.volCcy24h),source:'OKX'
+ }));
+}
+async function loadRadar(){
+ $('radarRows').innerHTML='<tr><td colspan="5" class="empty">در حال دریافت اطلاعات...</td></tr>';
+ const results=await Promise.allSettled([getBinanceTickers(),getBybitTickers(),getOKXTickers()]);
+ const successful=results.filter(r=>r.status==='fulfilled');
+ const errors=results.filter(r=>r.status==='rejected').map(r=>r.reason.message);
+ const map=new Map();
+ successful.forEach(result=>{
+  result.value.forEach(item=>{
+   const old=map.get(item.symbol);
+   if(!old||item.volume>old.volume)map.set(item.symbol,item);
+  });
+ });
+ markets=[...map.values()];
+ $('totalCoins').textContent=markets.length.toLocaleString('fa-IR');
+ $('upCoins').textContent=markets.filter(x=>x.change>0).length.toLocaleString('fa-IR');
+ $('downCoins').textContent=markets.filter(x=>x.change<0).length.toLocaleString('fa-IR');
+ $('lastUpdate').textContent=new Date().toLocaleTimeString('fa-IR');
+ $('radarSource').textContent='منابع فعال: '+successful.length+' از ۳';
+ $('sourceStatus').innerHTML=[
+  'Binance Futures: '+(results[0].status==='fulfilled'?'فعال':'خطا: '+errors[0]),
+  'Bybit: '+(results[1].status==='fulfilled'?'فعال':'خطا'),
+  'OKX: '+(results[2].status==='fulfilled'?'فعال':'خطا')
+ ].join('<br>');
+ if(!markets.length){
+  $('radarRows').innerHTML='<tr><td colspan="5" class="empty">دریافت اطلاعات ناموفق بود. اتصال Worker و اینترنت را بررسی کن.</td></tr>';
+  log('دریافت تیکرها ناموفق بود: '+errors.join(' | '));
   return;
  }
+ renderRadar();
+ log('رادار به‌روزرسانی شد؛ '+markets.length+' نماد دریافت شد.');
+}
+function renderRadar(){
+ let list=[...markets];
+ const q=$('radarSearch').value.trim().toUpperCase();
+ const filter=$('marketFilter').value;
+ const sort=$('radarSort').value;
+ if(q)list=list.filter(x=>x.symbol.includes(q));
+ if(filter==='up')list=list.filter(x=>x.change>0);
+ if(filter==='down')list=list.filter(x=>x.change<0);
+ if(sort==='change')list.sort((a,b)=>b.change-a.change);
+ else if(sort==='fall')list.sort((a,b)=>a.change-b.change);
+ else list.sort((a,b)=>b.volume-a.volume);
+ $('radarRows').innerHTML=list.slice(0,150).map(x=>`
+ <tr>
+  <td class="coin">${x.symbol}</td>
+  <td>${fmt(x.price,8)}</td>
+  <td class="${x.change>=0?'green':'red'}">${x.change>=0?'+':''}${fmt(x.change,2)}%</td>
+  <td>${fmt(x.volume,0)}</td>
+  <td><button class="btn" onclick="openCoin('${x.symbol}')">تحلیل</button></td>
+ </tr>`).join('')||'<tr><td colspan="5" class="empty">ارزی پیدا نشد.</td></tr>';
+}
+$('refreshRadar').onclick=loadRadar;
+$('radarSearch').oninput=renderRadar;
+$('radarSort').onchange=renderRadar;
+$('marketFilter').onchange=renderRadar;
+function openCoin(symbol){
+ $('symbol').value=symbol;
+ document.querySelector('[data-page="analysis"]').click();
+ analyze();
+}
 
+/* Candles */
+function bybitInterval(tf){
+ return {'5m':'5','15m':'15','1h':'60','4h':'240','1d':'D'}[tf]||'15';
+}
+async function getCandles(exchange,symbol,tf){
+ let raw=[];
+ if(exchange==='binance'){
+  raw=await request(`https://fapi.binance.com/fapi/v1/klines?symbol=${symbol}&interval=${tf}&limit=200`);
+  return raw.map(k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]}));
+ }
+ if(exchange==='bybit'){
+  const d=await request(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${symbol}&interval=${bybitInterval(tf)}&limit=200`);
+  if(d.retCode!==0)throw new Error(d.retMsg||'Bybit candle error');
+  return (d.result.list||[]).map(k=>({time:Math.floor(Number(k[0])/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]})).reverse();
+ }
+ const inst=symbol.replace(/USDT$/,'-USDT-SWAP');
+ const d=await request(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${tf}&limit=200`);
+ if(d.code!=='0')throw new Error(d.msg||'OKX candle error');
+ return (d.data||[]).map(k=>({time:Math.floor(Number(k[0])/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]})).reverse();
+}
+function initChart(){
+ if(chart||!$('chart'))return;
+ if(!window.LightweightCharts){$('chart').textContent='کتابخانه نمودار بارگذاری نشد.';return}
  chart=LightweightCharts.createChart($('chart'),{
-  width:$('chart').clientWidth,
-  height:$('chart').clientHeight,
-  layout:{
-   background:{color:'#101d2d'},
-   textColor:'#9fb2c8'
-  },
-  grid:{
-   vertLines:{color:'#1d3045'},
-   horzLines:{color:'#1d3045'}
-  },
-  rightPriceScale:{borderColor:'#26384d'},
-  timeScale:{
-   borderColor:'#26384d',
-   timeVisible:true
-  },
-  crosshair:{mode:1}
+  width:$('chart').clientWidth,height:$('chart').clientHeight,
+  layout:{background:{color:'#101d30'},textColor:'#c6d6e8'},
+  grid:{vertLines:{color:'#1d3048'},horzLines:{color:'#1d3048'}},
+  rightPriceScale:{borderColor:'#263951'},
+  timeScale:{borderColor:'#263951',timeVisible:true,secondsVisible:false}
  });
-
  candleSeries=chart.addCandlestickSeries({
-  upColor:'#16c784',
-  downColor:'#ea555d',
-  borderUpColor:'#16c784',
-  borderDownColor:'#ea555d',
-  wickUpColor:'#16c784',
-  wickDownColor:'#ea555d'
+  upColor:'#00d69a',downColor:'#ff5573',
+  borderUpColor:'#00d69a',borderDownColor:'#ff5573',
+  wickUpColor:'#00d69a',wickDownColor:'#ff5573'
  });
-
- new ResizeObserver(()=>{
-  chart.applyOptions({
-   width:$('chart').clientWidth,
-   height:$('chart').clientHeight
-  });
- }).observe($('chart'));
+ new ResizeObserver(()=>{if(chart)chart.applyOptions({width:$('chart').clientWidth,height:$('chart').clientHeight})}).observe($('chart'));
+}
+function drawChart(candles){
+ initChart();
+ if(!candleSeries)return;
+ candleSeries.setData(candles.map(c=>({time:c.time,open:c.open,high:c.high,low:c.low,close:c.close})));
+ chart.timeScale().fitContent();
 }
 
+/* Indicators */
 function ema(values,period){
- let k=2/(period+1),out=[];
- values.forEach((v,i)=>{
-  out.push(i?v*k+out[i-1]*(1-k):v);
- });
- return out;
+ if(values.length<period)return null;
+ const k=2/(period+1);
+ let value=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ for(let i=period;i<values.length;i++)value=values[i]*k+value*(1-k);
+ return value;
 }
-
-function rsi(values,p=14){
- if(values.length<=p)return 50;
- let gains=0,loss=0;
-
- for(let i=values.length-p;i<values.length;i++){
-  let d=values[i]-values[i-1];
-  if(d>0)gains+=d;
-  else loss-=d;
+function rsi(values,period=14){
+ if(values.length<=period)return null;
+ let gains=0,losses=0;
+ for(let i=values.length-period;i<values.length;i++){
+  const diff=values[i]-values[i-1];
+  if(diff>0)gains+=diff;else losses-=diff;
  }
-
- if(loss===0)return 100;
- return 100-100/(1+gains/loss);
+ if(losses===0)return 100;
+ return 100-(100/(1+gains/losses));
 }
-
-function atr(data,p=14){
- let a=[];
-
- for(let i=1;i<data.length;i++){
-  let x=data[i],prev=data[i-1];
-
-  a.push(Math.max(
-   x.high-x.low,
-   Math.abs(x.high-prev.close),
-   Math.abs(x.low-prev.close)
-  ));
+function atr(candles,period=14){
+ if(candles.length<period+1)return null;
+ const ranges=[];
+ for(let i=candles.length-period;i<candles.length;i++){
+  const c=candles[i],p=candles[i-1];
+  ranges.push(Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close)));
  }
-
- return a.slice(-p).reduce((s,x)=>s+x,0)/Math.min(p,a.length);
+ return ranges.reduce((a,b)=>a+b,0)/ranges.length;
 }
-
-function macd(values){
- let a=ema(values,12);
- let b=ema(values,26);
- let m=values.map((_,i)=>a[i]-b[i]);
- let sig=ema(m,9);
-
- return {m:m.at(-1),s:sig.at(-1)};
+function analyzeSignal(candles){
+ const closes=candles.map(x=>x.close);
+ const volumes=candles.map(x=>x.volume);
+ const price=closes.at(-1),e20=ema(closes,20),e50=ema(closes,50);
+ const rv=rsi(closes),av=atr(candles);
+ const avgVol=volumes.slice(-21,-1).reduce((a,b)=>a+b,0)/20;
+ const volumeRatio=avgVol?volumes.at(-1)/avgVol:0;
+ if(!e20||!e50||!rv||!av)return {direction:'WAIT',reason:'اطلاعات کافی برای تحلیل وجود ندارد.'};
+ let score=0,why=[];
+ if(price>e20){score+=1;why.push('قیمت بالاتر از EMA20 است')}else{score-=1;why.push('قیمت پایین‌تر از EMA20 است')}
+ if(e20>e50){score+=1;why.push('EMA20 بالاتر از EMA50 است')}else{score-=1;why.push('EMA20 پایین‌تر از EMA50 است')}
+ if(rv>55){score+=1;why.push('RSI قدرت خریداران را نشان می‌دهد')}else if(rv<45){score-=1;why.push('RSI ضعف بازار را نشان می‌دهد')}
+ if(volumeRatio>1.3)why.push('حجم معاملات بالاتر از میانگین است');
+ let direction='WAIT';
+ if(score>=2&&rv<75)direction='LONG';
+ if(score<=-2&&rv>25)direction='SHORT';
+ const entry=price;
+ const stopDistance=Math.max(av*1.5,price*.002);
+ const stop=direction==='LONG'?entry-stopDistance:entry+stopDistance;
+ const sign=direction==='LONG'?1:-1;
+ return {
+  direction,price,e20,e50,rsi:rv,atr:av,volumeRatio,entry,stop,
+  tp1:entry+sign*stopDistance,tp2:entry+sign*stopDistance*2,tp3:entry+sign*stopDistance*3,
+  score,reason:why.join('؛ ')+(direction==='WAIT'?'؛ جهت بازار به حد نصاب سیگنال نرسیده است.':'')
+ };
 }
-
-/* دریافت اطلاعات از Worker اختصاصی HOME */
-async function getJson(path){
- const base=(workerUrl||
-  'https://home.malos-play.workers.dev').replace(/\/+$/,'');
-
- const url=base+(path.startsWith('/')?path:'/api'+path);
-
- const res=await fetch(url,{
-  cache:'no-store',
-  headers:{'Accept':'application/json'}
- });
-
- const body=await res.json().catch(()=>({}));
-
- if(!res.ok){
-  throw Error(body.error||body.message||('Worker HTTP '+res.status));
+function renderAnalysis(a){
+ const direction=a.direction;
+ $('signalBox').innerHTML=`<div class="bigsignal"><span class="signal ${direction==='LONG'?'long':direction==='SHORT'?'short':'wait'}">${direction==='LONG'?'سیگنال لانگ':direction==='SHORT'?'سیگنال شورت':'فعلاً انتظار'}</span></div>
+ <div>قیمت فعلی: <b>${fmt(a.price,8)}</b></div>
+ <div>قدرت امتیاز تکنیکال: <b>${a.score??0} از ۳</b></div>`;
+ $('priceLevels').innerHTML=direction==='WAIT'?'':[
+  ['ورود',a.entry],['حد ضرر',a.stop],['هدف ۱',a.tp1],['هدف ۲',a.tp2],['هدف ۳',a.tp3]
+ ].map((x,i)=>`<div class="level"><small>${x[0]}</small><b>${fmt(x[1],8)}</b></div>`).join('');
+ $('rsi').textContent=fmt(a.rsi,2);
+ $('ema20').textContent=fmt(a.e20,8);
+ $('ema50').textContent=fmt(a.e50,8);
+ $('volumeRatio').textContent=fmt(a.volumeRatio,2)+'x';
+ $('analysisReason').textContent=a.reason;
+}
+async function getOrderBook(exchange,symbol){
+ if(exchange==='binance')return request(`https://fapi.binance.com/fapi/v1/depth?symbol=${symbol}&limit=10`);
+ if(exchange==='bybit'){
+  const d=await request(`https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${symbol}&limit=10`);
+  if(d.retCode!==0)throw new Error(d.retMsg||'Orderbook error');
+  return {bids:d.result.b,a:d.result.a};
  }
-
- if(body&&body.ok===false){
-  throw Error(body.error||body.message||
-   'Worker دریافت داده را ناموفق اعلام کرد');
- }
-
- return body;
+ const inst=symbol.replace(/USDT$/,'-USDT-SWAP');
+ const d=await request(`https://www.okx.com/api/v5/market/books?instId=${inst}&sz=10`);
+ if(d.code!=='0')throw new Error(d.msg||'OKX orderbook error');
+ return {bids:d.data[0].bids,a:d.data[0].asks};
 }
-
-/* پشتیبانی از پاسخ مستقیم و پاسخ دارای data */
-function pickTicker(raw){
- const x=raw?.data??raw?.result?.list?.[0]??raw?.result??raw;
-
- if(Array.isArray(x))return x[0]||{};
- return x||{};
+function renderBook(book){
+ const asks=book.asks||book.a||[];
+ const bids=book.bids||[];
+ $('bids').innerHTML=bids.slice(0,8).map(x=>`${fmt(x[0],8)} — ${fmt(x[1],3)}`).join('<br>')||'داده موجود نیست';
+ $('asks').innerHTML=asks.slice(0,8).map(x=>`${fmt(x[0],8)} — ${fmt(x[1],3)}`).join('<br>')||'داده موجود نیست';
 }
-
-/* تبدیل فرمت‌های متداول کندل */
-function pickCandles(raw){
- let x=raw?.data??raw?.candles??
-  raw?.result?.list??raw?.result??raw;
-
- if(x&&!Array.isArray(x)){
-  x=x.list??x.rows??x.items??x.candles??[];
- }
-
- if(!Array.isArray(x))return [];
-
- return x.map(k=>{
-  if(Array.isArray(k)){
-   return {
-    time:Number(k[0])>1e12?
-     Math.floor(Number(k[0])/1000):
-     Math.floor(Number(k[0])),
-    open:+k[1],
-    high:+k[2],
-    low:+k[3],
-    close:+k[4],
-    volume:+k[5]
-   };
-  }
-
-  const t=+(k.time??k.timestamp??k.ts??
-   k.openTime??k.startTime);
-
-  return {
-   time:t>1e12?Math.floor(t/1000):Math.floor(t),
-   open:+(k.open??k.o),
-   high:+(k.high??k.h),
-   low:+(k.low??k.l),
-   close:+(k.close??k.c),
-   volume:+(k.volume??k.vol??k.v??0)
-  };
- }).filter(k=>
-  Number.isFinite(k.time)&&k.time>0&&
-  [k.open,k.high,k.low,k.close].every(Number.isFinite)
- ).sort((a,b)=>a.time-b.time);
-}/* دریافت قیمت و کندل‌های HOME */
-async function load(){
- setConn('در حال دریافت داده…');
-
- $('updated').textContent=
-  'در حال دریافت قیمت و کندل‌های HOMEUSDT از Worker…';
-
+async function analyze(){
+ const symbol=cleanSymbol($('symbol').value);
+ const exchange=$('exchange').value;
+ const tf=$('timeframe').value;
+ if(!symbol.endsWith('USDT')){alert('نماد را با USDT وارد کن؛ مثلا BTCUSDT');return}
+ $('symbol').value=symbol;
+ $('analysisTitle').textContent='تحلیل '+symbol;
+ $('analysisExchange').textContent=exchange.toUpperCase()+' / '+tf;
+ $('signalBox').innerHTML='<div class="empty">در حال دریافت کندل و تحلیل...</div>';
+ $('priceLevels').innerHTML='';
  try{
-  const tf=$('tf').value;
-
-  const [tickerRaw,klineRaw]=await Promise.all([
-   getJson('/api/ticker?symbol=HOMEUSDT'),
-   getJson('/api/klines?symbol=HOMEUSDT&interval='+
-    encodeURIComponent(tf)+'&limit=150')
-  ]);
-
-  const ticker=pickTicker(tickerRaw);
-
-  const price=Number(
-   ticker.lastPrice??ticker.last??ticker.close??ticker.lastPr
-  );
-
-  if(!Number.isFinite(price)||price<=0){
-   throw Error('قیمت HOME در پاسخ Worker پیدا نشد؛ ساختار /api/ticker را بررسی کن.');
+  log('شروع تحلیل '+symbol+' از '+exchange);
+  const candles=await getCandles(exchange,symbol,tf);
+  if(!candles||candles.length<60)throw new Error('تعداد کندل‌ها برای تحلیل کافی نیست.');
+  lastCandles=candles;
+  drawChart(candles);
+  const result=analyzeSignal(candles);
+  renderAnalysis(result);
+  try{
+   const book=await getOrderBook(exchange,symbol);
+   renderBook(book);
+  }catch(e){
+   $('bids').textContent='خطا: '+e.message;
+   $('asks').textContent='خطا: '+e.message;
   }
-
-  candles=pickCandles(klineRaw);
-
-  if(candles.length<35){
-   throw Error('کندل کافی دریافت نشد ('+candles.length+
-    ' عدد). پاسخ /api/klines باید حداقل ۳۵ کندل معتبر داشته باشد.');
-  }
-
-  candleSeries?.setData(candles);
-  chart?.timeScale().fitContent();
-
-  const change=Number(
-   ticker.priceChangePercent??ticker.change24h??
-   ticker.changePercent??ticker.price24hPcnt
-  );
-
-  const vol=Number(
-   ticker.quoteVolume24h??ticker.quoteVolume??
-   ticker.turnover24h??ticker.volume24h??ticker.volCcy24h
-  );
-
-  $('price').textContent=fmt(price,8);
-  $('change').textContent=Number.isFinite(change)?pct(change):'—';
-
-  $('change').className=
-   Number.isFinite(change)?(change>=0?'up':'down'):'';
-
-  $('volume').textContent=
-   Number.isFinite(vol)?fmt(vol,0):'—';
-
-  analyze();
-
-  setConn('اتصال Worker برقرار است',true);
-
-  $('updated').textContent=
-   'آخرین دریافت: '+new Date().toLocaleString('fa-IR')+
-   ' · منبع: '+(tickerRaw.provider||
-   klineRaw.provider||'HOME Precision Worker')+
-   ' · '+candles.length+' کندل';
-
-  $('chartLabel').textContent=
-   $('tf').selectedOptions[0].textContent;
-
+  log('تحلیل '+symbol+' تکمیل شد: '+result.direction);
  }catch(e){
-  setConn('خطا در دریافت داده');
-
-  $('updated').textContent=
-   'خطا: '+(e?.message||String(e))+
-   ' | آدرس Worker: '+workerUrl+
-   ' | مسیرهای موردنیاز: /api/ticker و /api/klines';
-
-  $('longState').textContent='عدم ورود';
-  $('shortState').textContent='عدم ورود';
-
-  $('longWhy').textContent='داده معتبر دریافت نشد';
-  $('shortWhy').textContent='داده معتبر دریافت نشد';
-
-  ['entry','sl','tp1','tp2','tp3'].forEach(id=>{
-   $(id).textContent='—';
-  });
-
-  $('riskText').textContent=
-   'تا زمان دریافت داده معتبر، هیچ سیگنالی صادر نمی‌شود.';
+  $('signalBox').innerHTML='<span class="red">خطا در تحلیل: '+e.message+'</span>';
+  $('analysisReason').textContent='منبع داده یا نماد را بررسی کن.';
+  log('خطا: '+e.message);
  }
 }
+$('analyze').onclick=analyze;
+$('quickHome').onclick=()=>{$('symbol').value='HOMEUSDT';analyze()};
+$('symbol').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
 
-function analyze(){
- if(candles.length<35)return;
-
- let c=candles;
- let cl=c.map(x=>x.close);
- let last=c.at(-1);
-
- let e9=ema(cl,9).at(-1);
- let e21=ema(cl,21).at(-1);
- let e50=ema(cl,50).at(-1);
-
- let rv=rsi(cl);
- let mc=macd(cl);
- let av=atr(c);
-
- let vavg=c.slice(-21,-1)
-  .reduce((s,x)=>s+x.volume,0)/20;
-
- let vr=last.volume/(vavg||1);
-
- let long=0,short=0;
- let whyL=[],whyS=[];
-
- if(e9>e21){
-  long+=22;
-  whyL.push('EMA۹ بالاتر از EMA۲۱');
- }else{
-  short+=22;
-  whyS.push('EMA۹ پایین‌تر از EMA۲۱');
- }
-
- if(last.close>e50){
-  long+=18;
-  whyL.push('قیمت بالای EMA۵۰');
- }else{
-  short+=18;
-  whyS.push('قیمت زیر EMA۵۰');
- }
-
- if(mc.m>mc.s){
-  long+=18;
-  whyL.push('MACD مثبت');
- }else{
-  short+=18;
-  whyS.push('MACD منفی');
- }
-
- if(rv>50&&rv<70){
-  long+=17;
-  whyL.push('RSI در محدوده صعودی');
- }else if(rv<50&&rv>30){
-  short+=17;
-  whyS.push('RSI در محدوده نزولی');
- }
-
- if(vr>1.15){
-  if(last.close>last.open){
-   long+=15;
-   whyL.push('حجم و کندل صعودی');
-  }else{
-   short+=15;
-   whyS.push('حجم و کندل نزولی');
-  }
- }else{
-  long+=5;
-  short+=5;
- }
-
- if(last.close>c.at(-2).close)long+=10;
- else short+=10;
-
- let side=
-  long>=68&&long-short>=15?'LONG':
-  short>=68&&short-long>=15?'SHORT':'NONE';
-
- $('trend').textContent=
-  long-short>12?'صعودی':
-  short-long>12?'نزولی':'خنثی';
-
- $('trend').className=
-  long>short?'up':short>long?'down':'';
-
- $('rsi').textContent=rv.toFixed(1);
- $('ema').textContent=fmt(e9,6)+' / '+fmt(e21,6);
- $('macd').textContent=mc.m>mc.s?'صعودی':'نزولی';
- $('volratio').textContent=vr.toFixed(2)+' برابر';
- $('atr').textContent=fmt(av,7);
-
- $('longScore').textContent=long+'/100';
- $('shortScore').textContent=short+'/100';
-
- $('longBar').style.width=long+'%';
- $('shortBar').style.width=short+'%';
-
- $('longState').textContent=
-  side==='LONG'?'آماده بررسی ورود':'بدون سیگنال';
-
- $('shortState').textContent=
-  side==='SHORT'?'آماده بررسی ورود':'بدون سیگنال';
-
- $('longWhy').textContent=whyL.join(' · ');
- $('shortWhy').textContent=whyS.join(' · ');
-
- $('entry').textContent='—';
- $('sl').textContent='—';
- $('tp1').textContent='—';
- $('tp2').textContent='—';
- $('tp3').textContent='—';
-
- if(side!=='NONE'){
-  let entry=last.close;
-  let risk=Math.max(av*1.5,entry*.003);
-  let sl,t1,t2,t3;
-
-  if(side==='LONG'){
-   sl=entry-risk;
-   t1=entry+risk*1.5;
-   t2=entry+risk*2.3;
-   t3=entry+risk*3.2;
-  }else{
-   sl=entry+risk;
-   t1=entry-risk*1.5;
-   t2=entry-risk*2.3;
-   t3=entry-risk*3.2;
-  }
-
-  $('entry').textContent=fmt(entry,8);
-  $('sl').textContent=fmt(sl,8);
-  $('tp1').textContent=fmt(t1,8);
-  $('tp2').textContent=fmt(t2,8);
-  $('tp3').textContent=fmt(t3,8);
-
-  $('riskText').textContent=
-   (side==='LONG'?'سناریوی لانگ':'سناریوی شورت')+
-   ' · نسبت سود به زیان هدف اول: ۱ به ۱.۵ · '+
-   'سطوح برآوردی با ATR؛ پیش از ورود، اسپرد و قیمت لحظه‌ای را بررسی کنید.';
-
- }else{
-  $('riskText').textContent=
-   'فعلاً شرایط ورود کامل نیست؛ صبر برای سیگنال بهتر از ورود اجباری است.';
- }
-
- $('signalTime').textContent=
-  new Date().toLocaleTimeString('fa-IR');
-
- $('logs').innerHTML=
-  '<div>'+new Date().toLocaleTimeString('fa-IR')+
-  ' — '+(side==='NONE'?'عدم ورود':
-   side==='LONG'?'سیگنال احتمالی لانگ':'سیگنال احتمالی شورت')+
-  ' · امتیاز لانگ '+long+' / شورت '+short+'</div>'+
-  $('logs').innerHTML.replace(
-   'هنوز بررسی‌ای ثبت نشده است.',''
-  );
-}
-
-$('refresh').onclick=load;
-$('tf').onchange=load;
-
-$('saveWorker').onclick=()=>{
- workerUrl=$('worker').value.trim();
- localStorage.setItem('home_worker',workerUrl);
- load();
-};
-
-$('clearLog').onclick=()=>{
- $('logs').textContent='سوابق پاک شد.';
-};
-
-$('worker').value=workerUrl;
-
-initChart();
-load();
-
-setInterval(load,60000);
+/* Startup */
+(async function start(){
+ setConnection('در حال بررسی Worker...','var(--yellow)');
+ await testWorker();
+ loadRadar();
+ setInterval(loadRadar,60000);
+})();
 </script>
 </body>
 </html>
